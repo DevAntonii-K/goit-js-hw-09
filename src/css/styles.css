@@ -6,5 +6,117 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: "Montserrat", sans-serif;
+}
+
+ul {
+  list-style-type: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+.gallery {
+  max-width: 1128px;
+  margin: 24px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 0;
+}
+
+.gallery-item {
+  width: calc((100% - 2 * 24px) / 3);
+  min-height: 200px;
+  transition: scale, 250ms ease-in;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.feedback-form{
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  padding: 24px;
+}
+
+label{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.email-label{
+  margin-bottom: 8px;
+}
+
+.email-label > input{
+  font-family: inherit;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+.email-label > input::placeholder{
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color:transparent;
+  transition: color 0.2s ease;
+}
+
+.email-label > input:focus::placeholder{
+  color: #2e2f42;
+}
+
+.message-label{
+  margin-bottom: 16px;
+}
+
+.message-label > textarea{
+  font-family: inherit;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  resize: none;
+  height: 80px;
+  padding: 8px 16px;
+}
+
+.message-label > textarea::placeholder {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: transparent;
+  transition: color 0.2s ease;
+}
+
+.message-label > textarea:focus::placeholder {
+  color: #2e2f42;
+}
+
+button{
+  padding: 8px 16px;
+  width: 95px;
+  height: 40px;
+
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  color: #fff;
+  background-color: #4E75FF;
+
+  border: none;
+  border-radius: 8px;
+
+  transition: background-color 250ms ease-in;
+}
+
+button:hover{
+  background-color: #6C8CFF;
+  cursor: pointer;
 }
