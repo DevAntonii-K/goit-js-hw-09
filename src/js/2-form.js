@@ -1,5 +1,5 @@
 const form = document.querySelector('.feedback-form')
-const formState = {
+const formData = {
     email: '',
     message: '',
 }
@@ -8,25 +8,24 @@ document.addEventListener('DOMContentLoaded', pageInit)
 function pageInit() {
     const data = getData()
     
-    formState.email = data.email || '';
-    formState.message = data.message || '';
+    formData.email = data.email || '';
+    formData.message = data.message || '';
 
-    form.elements.email.value = formState.email;
-    form.elements.message.value = formState.message;
+    form.elements.email.value = formData.email;
+    form.elements.message.value = formData.message;
 }
 
 form.addEventListener('input', saveData)
 function saveData(e) {
     const { name, value } = e.target;
-    formState[name] = value.trim();
-    localStorage.setItem("feedback-form-state", JSON.stringify(formState))
+    formData[name] = value.trim();
+    localStorage.setItem("feedback-form-state", JSON.stringify(formData))
 }
 
 function deleteData() {
     localStorage.removeItem('feedback-form-state');
-    formState.email = '';
-    formState.message = '';
-    form.reset();
+    formData.email = '';
+    formData.message = '';
 }
 
 function getData() {
@@ -38,8 +37,10 @@ function getData() {
 form.addEventListener('submit', submitFn);
 function submitFn(e) {
     e.preventDefault();
-    if (!formState.email || !formState.message) {
-        alert('Fill please all fields')
+    if (!formData.email || !formData.message) {
+        return alert('Fill please all fields')
     }
-    deleteData()
+    console.log(formData);   
+    deleteData();
+    form.reset();
 }
